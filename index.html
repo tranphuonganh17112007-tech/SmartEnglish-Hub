@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartEnglish Hub - Học Ngữ Pháp, Flashcard & 5 Trò Chơi Có Âm Thanh</title>
+  <style>
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --primary-light: #dcfce7;
+      --accent: #0ea5e9;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+
+    header {
+      background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+      color: white;
+      padding: 24px 16px 36px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 4px 16px rgba(22, 163, 74, 0.22);
+    }
+    .container { max-width: 920px; margin: 0 auto; width: 100%; padding: 0 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .brand { font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-badge { background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+    .audio-test-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .audio-test-btn:hover { background: #f0fdf4; }
+    .audio-diag { font-size: 0.82rem; opacity: 0.92; margin-top: 6px; }
+    header p { opacity: 0.95; font-size: 0.95rem; }
+
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: -22px;
+      margin-bottom: 22px;
+    }
+    .nav-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 14px 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: 0.2s;
+      text-align: center;
+    }
+    .nav-btn:hover { transform: translateY(-2px); }
+    .nav-btn.active { border-color: var(--primary); background: #f0fdf4; color: var(--primary-dark); }
+    .nav-btn.vip.active { border-color: var(--gold); background: #fffbeb; color: #b45309; }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      margin-bottom: 22px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .pill { background: var(--primary-light); color: var(--primary-dark); padding: 5px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+    .guide { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .sub-label { font-size: 0.85rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .speak-btn:hover { background: #bae6fd; }
+    .speak-btn:active { transform: scale(0.96); }
+
+    .grammar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .grammar-item { background: #f8fafc; border: 1.5px solid var(--border); border-left: 4px solid var(--primary); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .g-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; font-size: 0.98rem; }
+    .g-formula { background: #e2e8f0; display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.83rem; font-weight: 700; margin-bottom: 6px; }
+    .g-ex { font-size: 0.88rem; color: var(--text); }
+
+    .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .flashcard {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 145px;
+    }
+    .flashcard:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .flashcard.flipped { background: var(--primary-light); border-color: var(--primary); }
+    .fc-top { display: flex; justify-content: space-between; align-items: center; }
+    .fc-word { font-size: 1.2rem; font-weight: 800; color: var(--text); margin: 8px 0 4px; }
+    .fc-vi { font-weight: 700; color: var(--primary-dark); font-size: 0.96rem; }
+    .fc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.78rem; color: var(--muted); }
+    .mark-hard-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 4px 8px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.75rem; }
+
+    .game-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .g-tab {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .g-tab.active { border-color: var(--accent); background: #e0f2fe; color: #0369a1; }
+
+    .arena-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 18px; }
+    .arena-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; flex-wrap: wrap; gap: 8px; }
+    .prompt-banner {
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 14px;
+      background: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .opt-btn {
+      padding: 13px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--accent); background: #f0f9ff; }
+
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .word-item { padding: 12px 14px; border: 2px solid var(--border); border-radius: 12px; background: #fff; font-weight: 600; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+    .word-item.selected { border-color: var(--accent); background: #e0f2fe; color: #0369a1; }
+    .word-item.matched { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); cursor: default; }
+    .word-item.wrong { border-color: var(--danger); background: #fee2e2; color: #b91c1c; }
+
+    .answer-box { min-height: 56px; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; background: #fff; margin-bottom: 12px; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip { padding: 8px 14px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .chip.in-ans { background: #e0f2fe; border-color: var(--accent); color: #0369a1; }
+
+    .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .plan-card { border: 2px solid var(--border); border-radius: 16px; padding: 16px; background: #fff; cursor: pointer; }
+    .plan-card.active-plus { border-color: var(--primary); background: #f0fdf4; }
+    .plan-card.active-pro { border-color: var(--gold); background: #fffbeb; }
+    .qr-panel {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .qr-panel img { width: 200px; height: 200px; border-radius: 12px; background: #fff; padding: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+    .feature-box { border: 2px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; background: #fff; }
+    .feature-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; margin-bottom: 8px; }
+    .badge-plus { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-pro { background: #fef3c7; color: #b45309; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin: 8px 0 12px;
+    }
+
+    .btn { padding: 10px 16px; border: none; border-radius: 11px; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.2s; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .feedback { margin-top: 12px; padding: 11px 14px; border-radius: 11px; font-weight: 600; display: none; }
+    .feedback.ok { display: block; background: var(--primary-light); color: var(--primary-dark); }
+    .feedback.err { display: block; background: #fee2e2; color: #b91c1c; }
+    .hidden { display: none; }
+
+    @media (max-width: 640px) {
+      .main-nav, .plans-grid, .match-grid, .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <div class="brand">📘 SmartEnglish Hub</div>
+        <div class="header-actions">
+          <button class="audio-test-btn" id="sfx-toggle-btn" onclick="toggleSfx()">🔔 Hiệu ứng: BẬT</button>
+          <button class="audio-test-btn" onclick="runAudioCheck()">🔊 Kiểm tra âm thanh</button>
+          <div class="status-badge" id="account-tier-badge">Gói: Cơ bản (Free)</div>
+        </div>
+      </div>
+      <p>Học Ngữ pháp & Flashcard có phát âm → Luyện tập qua 5 trò chơi có âm thanh Đúng/Sai → Nâng cấp Plus / Pro.</p>
+      <div class="audio-diag" id="audio-status-line">Trạng thái âm thanh: Sẵn sàng (bấm nút bất kỳ để mở khóa âm thanh trình duyệt)</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-nav">
+      <button class="nav-btn active" id="nav-learn" onclick="switchMain('learn')">📖 1. Học Ngữ pháp & Flashcard</button>
+      <button class="nav-btn" id="nav-games" onclick="switchMain('games')">🎮 2. Kho 5 Trò chơi</button>
+      <button class="nav-btn vip" id="nav-vip" onclick="switchMain('vip')">👑 3. Plus / Pro & QR</button>
+    </div>
+
+    <section class="card" id="sec-learn">
+      <div class="sec-head">
+        <div class="sec-title">Bước 1: Ngữ pháp trọng tâm & Flashcard từ vựng</div>
+        <span class="pill">Bấm nút 🔊 để nghe phát âm</span>
+      </div>
+
+      <div class="sub-label">A. Ngữ pháp tiếng Anh thương mại cốt lõi</div>
+      <div class="grammar-grid" id="grammar-list"></div>
+
+      <div class="sub-label">B. Flashcard từ vựng (Bấm thẻ để nghe phát âm & lật nghĩa)</div>
+      <div class="fc-grid" id="flashcard-list"></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="playClickSound(); switchMain('games')">Đã học xong → Vào Kho 5 Trò chơi ➡️</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="sec-games">
+      <div class="sec-head">
+        <div class="sec-title">Bước 2: Luyện tập trực tiếp qua 5 trò chơi</div>
+        <span class="pill" id="current-game-pill">Trò chơi: Gỡ bom</span>
+      </div>
+
+      <div class="game-selector">
+        <button class="g-tab active" id="gtab-bomb" onclick="selectGame('bomb')">💣 Gỡ bom</button>
+        <button class="g-tab" id="gtab-fish" onclick="selectGame('fish')">🎣 Câu cá</button>
+        <button class="g-tab" id="gtab-flash" onclick="selectGame('flash')">⚡ Tia chớp</button>
+        <button class="g-tab" id="gtab-match" onclick="selectGame('match')">🔗 Nối từ</button>
+        <button class="g-tab" id="gtab-order" onclick="selectGame('order')">🧩 Sắp xếp câu</button>
+      </div>
+
+      <div class="arena-box" id="game-bomb">
+        <div class="arena-top">
+          <span>💣 Nghe & cắt đúng dây nghĩa tiếng Việt trước khi bom nổ!</span>
+          <span id="bomb-timer" style="color:var(--danger);">⏱️ 15s | Điểm: 0</span>
+        </div>
+        <div class="prompt-banner">
+          <span id="bomb-word">💣 Thuật ngữ: Revenue</span>
+          <button class="speak-btn" onclick="speakEnglish(currentBombWord.en)">🔊 Nghe từ</button>
+        </div>
+        <div class="options-grid" id="bomb-options"></div>
+        <div class="feedback" id="bomb-fb"></div>
+        <div class="actions" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="startBombGame(true)">🔄 Bắt đầu lượt gỡ bom mới</button>
+        </div>
+      </div>
+
+      <div class="arena-box hidden" id="game-fish">
+        <div class="arena-top">
+          <span>🎣 Chọn đúng chú cá mang từ tiếng Anh khớp với nghĩa gợi ý</span>
+          <span id="fish-score">🐟 Đã câu: 0 cá</span>
+        </div>
+        <div class="prompt-banner" style="background:#e0f2fe;">
+          <span id="fish-prompt">Nghĩa cần tìm: Doanh thu</span>
+          <button class="speak-btn" onclick="speakEnglish(targetFish.en)">🔊 Nghe gợi ý phát âm</button>
+        </div>
+        <div class="options-grid" id="fish-pool"></div>
+        <div class="feedback" id="fish-fb"></div>
+        <div class="actions" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="nextFishRound(true)">🎣 Thả cần câu lượt mới</button>
+        </div>
+      </div>
+
+      <div class="arena-box hidden" id="game-flash">
+        <div class="arena-top">
+          <span>⚡ Phản xạ nhanh: Đúng hay Sai?</span>
+          <span id="lightning-status">⚡ Chuỗi đúng: 0</span>
+        </div>
+        <div class="prompt-banner">
+          <span id="lightning-card">⚡ Revenue = Doanh thu</span>
+          <button class="speak-btn" onclick="speakEnglish(currentLightningWord)">🔊 Nghe từ</button>
+        </div>
+        <div class="options-grid">
+          <button class="opt-btn" style="text-align:center; background:#dcfce7; border-color:#16a34a;" onclick="answerLightning(true)">✅ ĐÚNG</button>
+          <button class="opt-btn" style="text-align:center; background:#fee2e2; border-color:#ef4444;" onclick="answerLightning(false)">❌ SAI</button>
+        </div>
+        <div class="feedback" id="lightning-fb"></div>
+      </div>
+
+      <div class="arena-box hidden" id="game-match">
+        <p class="guide">Bấm chọn từ tiếng Anh bên trái (hệ thống sẽ đọc phát âm) rồi bấm chọn nghĩa tiếng Việt tương ứng bên phải.</p>
+        <div class="match-grid">
+          <div class="match-col" id="en-col"></div>
+          <div class="match-col" id="vi-col"></div>
+        </div>
+        <div class="feedback" id="match-fb"></div>
+        <div class="actions" style="margin-top:12px;">
+          <button class="btn btn-secondary" onclick="initMatchGame()">🔄 Trộn lại từ</button>
+        </div>
+      </div>
+
+      <div class="arena-box hidden" id="game-order">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div id="order-hint" style="font-weight:700;"></div>
+          <button class="speak-btn" onclick="speakEnglish(sentencesData[currentSentenceIdx].en)">🔊 Nghe câu mẫu</button>
+        </div>
+        <div class="answer-box" id="answer-box"></div>
+        <div class="word-bank" id="word-bank"></div>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="checkSentence()">✅ Kiểm tra câu</button>
+          <button class="btn btn-secondary" onclick="loadSentence(currentSentenceIdx)">↩️ Xếp lại</button>
+          <button class="btn btn-secondary hidden" id="next-sent-btn" onclick="nextSentence()">➡️ Câu tiếp theo</button>
+        </div>
+        <div class="feedback" id="order-fb"></div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="sec-vip">
+      <div class="sec-head">
+        <div class="sec-title">Nâng cấp gói Plus / Pro & Chức năng độc quyền</div>
+        <span class="pill" style="background:#fef3c7; color:#b45309;">VietQR MB Bank</span>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card active-plus" id="plan-plus-card" onclick="choosePlan('plus')">
+          <div style="font-weight:800; font-size:1.1rem;">🌿 Gói SmartEnglish Plus — 49.000đ</div>
+          <p style="font-size:0.88rem; color:var(--muted); margin:6px 0;">Mở khóa <strong>Đấu trường Sinh tồn 60s</strong> & không giới hạn lượt chơi.</p>
+          <button class="btn btn-primary" type="button">Chọn mã QR gói Plus</button>
+        </div>
+        <div class="plan-card" id="plan-pro-card" onclick="choosePlan('pro')">
+          <div style="font-weight:800; font-size:1.1rem;">👑 Gói SmartEnglish Pro — 129.000đ</div>
+          <p style="font-size:0.88rem; color:var(--muted); margin:6px 0;">Mở khóa toàn bộ tính năng Plus + <strong>Sổ tay Từ khó</strong> + <strong>Luyện Viết Phản Xạ</strong>.</p>
+          <button class="btn btn-gold" type="button">Chọn mã QR gói Pro</button>
+        </div>
+      </div>
+
+      <div class="qr-panel">
+        <img id="qr-image" src="https://img.vietqr.io/image/970422-0563710119-compact2.png?amount=49000&addInfo=SMARTENGLISH%20PLUS&accountName=HOANG%20THI%20HAI%20YEN" alt="VietQR HOANG THI HAI YEN" />
+        <div style="max-width:380px;">
+          <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">Thông tin chuyển khoản VietQR</div>
+          <p style="font-size:0.92rem; margin-bottom:4px;">Ngân hàng: <strong>MB Bank (Napas 247)</strong></p>
+          <p style="font-size:0.92rem; margin-bottom:4px;">Chủ tài khoản: <strong>HOANG THI HAI YEN</strong></p>
+          <p style="font-size:0.92rem; margin-bottom:4px;">Số tài khoản: <strong>0563710119</strong></p>
+          <p style="font-size:0.92rem; margin-bottom:10px;">Gói thanh toán: <strong id="qr-plan-text">Gói Plus (49.000đ)</strong></p>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="unlockDemo()">🔓 Mở khóa dùng thử toàn bộ (Demo)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <span class="feature-badge badge-plus">CHỨC NĂNG MỚI BẢN PLUS</span>
+        <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">🔥 Đấu trường Sinh tồn 60s (Speed Quiz)</div>
+        <p class="guide">Nghe và chọn nghĩa liên tiếp trong 60 giây để tích điểm xếp hạng.</p>
+        <div id="plus-locked-msg" style="color:#b45309; font-weight:700; margin-bottom:8px;">🔒 Đang khóa — Bấm "Mở khóa dùng thử toàn bộ (Demo)" phía trên để trải nghiệm ngay.</div>
+        <div id="plus-feature-body" class="hidden">
+          <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:10px;">
+            <span id="survival-timer">⏱️ Thời gian: 60s</span>
+            <span id="survival-score">🏆 Điểm: 0</span>
+          </div>
+          <div id="survival-q" style="font-weight:800; font-size:1.15rem; background:#f0fdf4; padding:12px; border-radius:10px;">Bấm Bắt đầu để thi đấu!</div>
+          <div class="options-grid" id="survival-opts"></div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="startSurvival()">▶️ Bắt đầu thử thách 60s</button>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <span class="feature-badge badge-pro">CHỨC NĂNG MỚI BẢN PRO #1</span>
+        <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">🧠 Sổ tay Từ khó & Ôn tập cá nhân hóa</div>
+        <p class="guide">Tự động lưu từ khó, bấm vào từng thẻ từ để nghe lại phát âm bất cứ lúc nào.</p>
+        <div id="pro1-locked-msg" style="color:#b45309; font-weight:700;">🔒 Đang khóa — Bấm "Mở khóa dùng thử toàn bộ (Demo)" để dùng.</div>
+        <div id="pro1-feature-body" class="hidden">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="custom-en" placeholder="Nhập từ tiếng Anh mới (VD: Profit)" style="flex:1; margin:0;" />
+            <input type="text" id="custom-vi" placeholder="Nghĩa tiếng Việt (VD: Lợi nhuận)" style="flex:1; margin:0;" />
+            <button class="btn btn-gold" onclick="addCustomWord()">+ Lưu vào sổ tay</button>
+          </div>
+          <div id="hard-words-list" style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <span class="feature-badge badge-pro">CHỨC NĂNG MỚI BẢN PRO #2</span>
+        <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">✍️ Xưởng Luyện Viết & Chấm Câu Phản Xạ</div>
+        <p class="guide">Viết câu tiếng Anh hoàn chỉnh chứa từ khóa thương mại cho trước, nghe lại câu bạn vừa viết và nhận chấm điểm.</p>
+        <div id="pro2-locked-msg" style="color:#b45309; font-weight:700;">🔒 Đang khóa — Bấm "Mở khóa dùng thử toàn bộ (Demo)" để dùng.</div>
+        <div id="pro2-feature-body" class="hidden">
+          <div style="background:#fffbeb; padding:10px 14px; border-radius:10px; font-weight:700;">
+            Đề bài tình huống: Hãy viết 1 câu tiếng Anh có sử dụng từ khóa <span style="color:#b45309; text-decoration:underline;">negotiate</span> (đàm phán).
+          </div>
+          <textarea id="writing-input" rows="2" placeholder="Ví dụ: We want to negotiate a new contract with the supplier."></textarea>
+          <div class="actions">
+            <button class="btn btn-gold" onclick="gradeWriting()">📝 Chấm điểm câu viết</button>
+            <button class="speak-btn" onclick="speakEnglish(document.getElementById('writing-input').value || 'Please write a sentence first')">🔊 Đọc câu của tôi</button>
+          </div>
+          <div class="feedback" id="writing-fb"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ================= 1. HỆ THỐNG ÂM THANH ĐÁNG TIN CẬY =================
+    let sfxEnabled = true;
+    let audioCtx = null;
+    let selectedEnVoice = null;
+    let availableVoices = [];
+
+    function unlockAudioEngine() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        }
+      } catch (e) {}
+
+      if ('speechSynthesis' in window) {
+        loadEnglishVoice();
+      }
+      updateAudioStatusLine();
+    }
+
+    ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(evt => {
+      document.addEventListener(evt, unlockAudioEngine, { passive: true });
+    });
+
+    function toggleSfx() {
+      unlockAudioEngine();
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfx-toggle-btn').textContent = sfxEnabled ? '🔔 Hiệu ứng: BẬT' : '🔕 Hiệu ứng: TẮT';
+      if (sfxEnabled) playCorrectSound();
+    }
+
+    function playTone(freq, type, duration, delay = 0, vol = 0.35) {
+      if (!sfxEnabled) return false;
+      try {
+        unlockAudioEngine();
+        if (!audioCtx) return false;
+        const startTime = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 'sine', 0.16, 0.00, 0.35);
+      playTone(659.25, 'sine', 0.16, 0.10, 0.35);
+      playTone(783.99, 'sine', 0.28, 0.20, 0.38);
+    }
+
+    function playWinFanfare() {
+      playTone(523.25, 'triangle', 0.15, 0.00, 0.36);
+      playTone(659.25, 'triangle', 0.15, 0.10, 0.36);
+      playTone(783.99, 'triangle', 0.15, 0.20, 0.36);
+      playTone(1046.50, 'triangle', 0.38, 0.30, 0.40);
+    }
+
+    function playWrongSound() {
+      playTone(233.08, 'sawtooth', 0.20, 0.00, 0.30);
+      playTone(155.56, 'sawtooth', 0.32, 0.16, 0.30);
+    }
+
+    function playClickSound() {
+      playTone(660, 'sine', 0.07, 0.00, 0.18);
+    }
+
+    function loadEnglishVoice() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      if (!availableVoices.length) return;
+      selectedEnVoice =
+        availableVoices.find(v => /en[-_](US|GB|AU)/i.test(v.lang) && /(Google|Natural|Microsoft|Samantha|Daniel)/i.test(v.name)) ||
+        availableVoices.find(v => /^en[-_]/i.test(v.lang)) ||
+        availableVoices.find(v => /english/i.test(v.name)) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadEnglishVoice();
+      window.speechSynthesis.onvoiceschanged = () => {
+        loadEnglishVoice();
+        updateAudioStatusLine();
+      };
+    }
+
+    function updateAudioStatusLine() {
+      const el = document.getElementById('audio-status-line');
+      if (!el) return;
+      const ctxState = audioCtx ? audioCtx.state : 'chưa mở';
+      const voiceInfo = selectedEnVoice
+        ? `Giọng đọc: ${selectedEnVoice.name} (${selectedEnVoice.lang})`
+        : (availableVoices.length ? `Có ${availableVoices.length} giọng (dùng mặc định)` : 'Đang dùng âm thanh hiệu ứng dự phòng');
+      el.textContent = `Âm thanh: ${ctxState} | ${voiceInfo}`;
+    }
+
+    function speakEnglish(text) {
+      if (!text) return;
+      unlockAudioEngine();
+
+      let speechTriggered = false;
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          if (!selectedEnVoice) loadEnglishVoice();
+          if (selectedEnVoice) {
+            utter.voice = selectedEnVoice;
+            utter.lang = selectedEnVoice.lang;
+          } else {
+            utter.lang = 'en-US';
+          }
+          utter.rate = 0.92;
+          utter.volume = 1.0;
+          utter.onerror = () => {
+            playTone(587.33, 'sine', 0.12, 0, 0.25);
+          };
+          window.speechSynthesis.speak(utter);
+          speechTriggered = true;
+        } catch (e) {
+          speechTriggered = false;
+        }
+      }
+
+      // Nếu thiết bị không có giọng đọc tiếng Anh nào, phát tín hiệu âm thanh rõ ràng để không bị im tiếng
+      if (!speechTriggered || (!selectedEnVoice && availableVoices.length === 0)) {
+        playTone(587.33, 'sine', 0.12, 0.00, 0.28);
+        playTone(880.00, 'sine', 0.16, 0.11, 0.28);
+      }
+      updateAudioStatusLine();
+    }
+
+    function runAudioCheck() {
+      unlockAudioEngine();
+      playWinFanfare();
+      speakEnglish('Sound check passed. Revenue, negotiate, collaborate.');
+    }
+
+    // ================= 2. DỮ LIỆU & TÍNH NĂNG =================
+    const grammarData = [
+      { title: "1. Đề xuất & Thương lượng", formula: "We need to + V(nguyên mẫu) + O", enEx: "We need to negotiate a better price.", viEx: "Chúng ta cần đàm phán mức giá tốt hơn." },
+      { title: "2. Mô tả xu hướng tăng trưởng", formula: "S + V(quá khứ) + Trạng từ", enEx: "Company revenue increased strongly this year.", viEx: "Doanh thu công ty tăng mạnh năm nay." },
+      { title: "3. Yêu cầu lịch sự trong công việc", formula: "Please + V(nguyên mẫu) + before + Mốc thời gian", enEx: "Please sign the contract before Friday.", viEx: "Vui lòng ký hợp đồng trước thứ Sáu." },
+      { title: "4. Diễn tả hoạt động phối hợp", formula: "S + collaborate + online/with + Đối tác", enEx: "Our teams collaborate online every day.", viEx: "Các nhóm hợp tác trực tuyến mỗi ngày." }
+    ];
+
+    const vocabList = [
+      { id: 1, en: "Revenue", vi: "Doanh thu" },
+      { id: 2, en: "Negotiate", vi: "Đàm phán, thương lượng" },
+      { id: 3, en: "Collaborate", vi: "Hợp tác" },
+      { id: 4, en: "Customer", vi: "Khách hàng" },
+      { id: 5, en: "Contract", vi: "Hợp đồng" },
+      { id: 6, en: "Strategy", vi: "Chiến lược" }
+    ];
+
+    const sentencesData = [
+      { en: "We need to negotiate a better price.", vi: "Chúng ta cần đàm phán một mức giá tốt hơn." },
+      { en: "Our teams collaborate online every day.", vi: "Các nhóm của chúng tôi hợp tác trực tuyến mỗi ngày." },
+      { en: "Company revenue increased strongly this year.", vi: "Doanh thu công ty đã tăng mạnh trong năm nay." },
+      { en: "Please sign the contract before Friday.", vi: "Vui lòng ký hợp đồng trước thứ Sáu." }
+    ];
+
+    let hardWords = [{ en: "Negotiate", vi: "Đàm phán, thương lượng" }];
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    function switchMain(tab) {
+      playClickSound();
+      ['learn', 'games', 'vip'].forEach(t => {
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`sec-${t}`).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function initLearn() {
+      const gWrap = document.getElementById('grammar-list');
+      gWrap.innerHTML = grammarData.map(g => `
+        <div class="grammar-item">
+          <div>
+            <div class="g-title">${g.title}</div>
+            <div class="g-formula">${g.formula}</div>
+            <div class="g-ex"><strong>${g.enEx}</strong><br><span style="color:var(--muted);">(${g.viEx})</span></div>
+          </div>
+          <div>
+            <button class="speak-btn" onclick="speakEnglish('${g.enEx.replace(/'/g, "\\'")}')">🔊 Nghe câu ví dụ</button>
+          </div>
+        </div>
+      `).join('');
+
+      const fcWrap = document.getElementById('flashcard-list');
+      fcWrap.innerHTML = '';
+      vocabList.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'flashcard';
+        div.innerHTML = `
+          <div>
+            <div class="fc-top">
+              <span style="font-size:0.75rem; color:var(--muted); font-weight:700;">FLASHCARD</span>
+              <button class="speak-btn" onclick="event.stopPropagation(); speakEnglish('${item.en}')">🔊 Nghe</button>
+            </div>
+            <div class="fc-word">${item.en}</div>
+            <div class="fc-vi hidden">${item.vi}</div>
+          </div>
+          <div class="fc-foot">
+            <span class="flip-tip">👆 Bấm thẻ để lật</span>
+            <button class="mark-hard-btn" onclick="event.stopPropagation(); markAsHard('${item.en}', '${item.vi}')">+ Từ khó</button>
+          </div>
+        `;
+        div.onclick = () => {
+          playClickSound();
+          speakEnglish(item.en);
+          const viEl = div.querySelector('.fc-vi');
+          const isHidden = viEl.classList.contains('hidden');
+          viEl.classList.toggle('hidden', !isHidden);
+          div.classList.toggle('flipped', isHidden);
+        };
+        fcWrap.appendChild(div);
+      });
+    }
+
+    function markAsHard(en, vi) {
+      playCorrectSound();
+      if (!hardWords.some(w => w.en === en)) hardWords.push({ en, vi });
+      renderHardWords();
+      alert(`Đã lưu "${en}" vào Sổ tay Từ khó (Bản Pro)!`);
+    }
+
+    function selectGame(game) {
+      playClickSound();
+      const names = { bomb: 'Gỡ bom', fish: 'Câu cá', flash: 'Tia chớp', match: 'Nối từ', order: 'Sắp xếp câu' };
+      document.getElementById('current-game-pill').textContent = `Trò chơi: ${names[game]}`;
+      ['bomb', 'fish', 'flash', 'match', 'order'].forEach(g => {
+        document.getElementById(`gtab-${g}`).classList.toggle('active', g === game);
+        document.getElementById(`game-${g}`).classList.toggle('hidden', g !== game);
+      });
+      if (game === 'bomb') speakEnglish(currentBombWord.en);
+      if (game === 'flash') speakEnglish(currentLightningWord);
+    }
+
+    let bombScore = 0, bombTime = 15, bombInterval = null, currentBombWord = vocabList[0];
+    function startBombGame(autoSpeak = false) {
+      clearInterval(bombInterval);
+      bombTime = 15;
+      currentBombWord = vocabList[Math.floor(Math.random() * vocabList.length)];
+      document.getElementById('bomb-word').textContent = `💣 Thuật ngữ: ${currentBombWord.en}`;
+      document.getElementById('bomb-fb').className = 'feedback';
+      if (autoSpeak) speakEnglish(currentBombWord.en);
+
+      const opts = shuffle(vocabList).slice(0, 4);
+      if (!opts.some(o => o.id === currentBombWord.id)) opts[0] = currentBombWord;
+      const optWrap = document.getElementById('bomb-options');
+      optWrap.innerHTML = '';
+      shuffle(opts).forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = `✂️ Cắt dây: ${o.vi}`;
+        b.onclick = () => {
+          clearInterval(bombInterval);
+          const fb = document.getElementById('bomb-fb');
+          if (o.id === currentBombWord.id) {
+            playCorrectSound();
+            bombScore += 10;
+            fb.className = 'feedback ok';
+            fb.textContent = '✅ Gỡ bom thành công! +10 điểm.';
+          } else {
+            playWrongSound();
+            fb.className = 'feedback err';
+            fb.textContent = `💥 Cắt nhầm dây rồi! Đáp án đúng là: ${currentBombWord.vi}`;
+          }
+          document.getElementById('bomb-timer').textContent = `⏱️ ${bombTime}s | Điểm: ${bombScore}`;
+        };
+        optWrap.appendChild(b);
+      });
+
+      bombInterval = setInterval(() => {
+        bombTime--;
+        document.getElementById('bomb-timer').textContent = `⏱️ ${bombTime}s | Điểm: ${bombScore}`;
+        if (bombTime <= 0) {
+          clearInterval(bombInterval);
+          playWrongSound();
+          const fb = document.getElementById('bomb-fb');
+          fb.className = 'feedback err';
+          fb.textContent = '💥 Hết giờ! Bom đã nổ, bấm bắt đầu lượt mới nhé.';
+        }
+      }, 1000);
+    }
+
+    let fishCount = 0, targetFish = vocabList[0];
+    function nextFishRound(autoSpeak = false) {
+      targetFish = vocabList[Math.floor(Math.random() * vocabList.length)];
+      document.getElementById('fish-prompt').textContent = `🎣 Nghĩa cần tìm: "${targetFish.vi}"`;
+      document.getElementById('fish-fb').className = 'feedback';
+      if (autoSpeak) speakEnglish(targetFish.en);
+
+      const pool = shuffle(vocabList).slice(0, 4);
+      if (!pool.some(p => p.id === targetFish.id)) pool[0] = targetFish;
+      const poolWrap = document.getElementById('fish-pool');
+      poolWrap.innerHTML = '';
+      shuffle(pool).forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = `🐟 ${p.en}`;
+        b.onclick = () => {
+          speakEnglish(p.en);
+          const fb = document.getElementById('fish-fb');
+          if (p.id === targetFish.id) {
+            playCorrectSound();
+            fishCount++;
+            document.getElementById('fish-score').textContent = `🐟 Đã câu: ${fishCount} cá`;
+            fb.className = 'feedback ok';
+            fb.textContent = `🎉 Tuyệt vời! Bạn đã câu được cá "${p.en}".`;
+          } else {
+            playWrongSound();
+            fb.className = 'feedback err';
+            fb.textContent = `❌ Cá tuột mất rồi! Từ đúng phải là "${targetFish.en}".`;
+          }
+        };
+        poolWrap.appendChild(b);
+      });
+    }
+
+    let lightningStreak = 0, lightningIsTrue = true, currentLightningWord = 'Revenue';
+    function nextLightning(autoSpeak = false) {
+      const a = vocabList[Math.floor(Math.random() * vocabList.length)];
+      currentLightningWord = a.en;
+      lightningIsTrue = Math.random() > 0.5;
+      const b = lightningIsTrue ? a : vocabList.find(x => x.id !== a.id);
+      document.getElementById('lightning-card').textContent = `⚡ ${a.en}  =  ${b.vi}`;
+      if (autoSpeak) speakEnglish(a.en);
+    }
+    function answerLightning(choice) {
+      const fb = document.getElementById('lightning-fb');
+      if (choice === lightningIsTrue) {
+        playCorrectSound();
+        lightningStreak++;
+        fb.className = 'feedback ok';
+        fb.textContent = '⚡ Chuẩn xác! Sang câu tiếp theo...';
+      } else {
+        playWrongSound();
+        lightningStreak = 0;
+        fb.className = 'feedback err';
+        fb.textContent = '❌ Chưa chính xác, chuỗi đúng đặt lại về 0!';
+      }
+      document.getElementById('lightning-status').textContent = `⚡ Chuỗi đúng: ${lightningStreak}`;
+      nextLightning(true);
+    }
+
+    let selEn = null, selVi = null, matchedPairs = 0;
+    function initMatchGame() {
+      selEn = null; selVi = null; matchedPairs = 0;
+      document.getElementById('match-fb').className = 'feedback';
+      const enCol = document.getElementById('en-col');
+      const viCol = document.getElementById('vi-col');
+      enCol.innerHTML = ''; viCol.innerHTML = '';
+
+      shuffle(vocabList).forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'word-item';
+        b.innerHTML = `<span>${item.en}</span><span style="font-size:0.8rem; color:#0369a1;">🔊</span>`;
+        b.dataset.id = item.id;
+        b.onclick = () => {
+          playClickSound();
+          speakEnglish(item.en);
+          handleMatch('en', b);
+        };
+        enCol.appendChild(b);
+      });
+      shuffle(vocabList).forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'word-item';
+        b.textContent = item.vi;
+        b.dataset.id = item.id;
+        b.onclick = () => {
+          playClickSound();
+          handleMatch('vi', b);
+        };
+        viCol.appendChild(b);
+      });
+    }
+    function handleMatch(side, el) {
+      if (el.classList.contains('matched')) return;
+      if (side === 'en') { if (selEn) selEn.classList.remove('selected'); selEn = el; el.classList.add('selected'); }
+      else { if (selVi) selVi.classList.remove('selected'); selVi = el; el.classList.add('selected'); }
+
+      if (selEn && selVi) {
+        const ok = selEn.dataset.id === selVi.dataset.id;
+        const a = selEn, b = selVi; selEn = null; selVi = null;
+        if (ok) {
+          a.classList.remove('selected'); b.classList.remove('selected');
+          a.classList.add('matched'); b.classList.add('matched');
+          matchedPairs++;
+          if (matchedPairs === vocabList.length) {
+            playWinFanfare();
+            const fb = document.getElementById('match-fb');
+            fb.className = 'feedback ok';
+            fb.textContent = '🎉 Xuất sắc! Bạn đã nối đúng toàn bộ 6/6 từ vựng.';
+          } else {
+            playCorrectSound();
+          }
+        } else {
+          playWrongSound();
+          a.classList.add('wrong'); b.classList.add('wrong');
+          setTimeout(() => { a.classList.remove('selected', 'wrong'); b.classList.remove('selected', 'wrong'); }, 400);
+        }
+      }
+    }
+
+    let currentSentenceIdx = 0, bankWords = [], ansWords = [];
+    function loadSentence(idx) {
+      currentSentenceIdx = idx;
+      const item = sentencesData[idx];
+      document.getElementById('order-hint').textContent = `Câu ${idx + 1}/${sentencesData.length}: ${item.vi}`;
+      document.getElementById('next-sent-btn').classList.add('hidden');
+      document.getElementById('order-fb').className = 'feedback';
+      bankWords = shuffle(item.en.split(' ').map((w, i) => ({ id: i, text: w })));
+      ansWords = [];
+      renderOrder();
+    }
+    function renderOrder() {
+      const aBox = document.getElementById('answer-box');
+      const bBox = document.getElementById('word-bank');
+      aBox.innerHTML = ''; bBox.innerHTML = '';
+      ansWords.forEach((w, i) => {
+        const c = document.createElement('button');
+        c.className = 'chip in-ans'; c.textContent = w.text;
+        c.onclick = () => { playClickSound(); ansWords.splice(i, 1); bankWords.push(w); renderOrder(); };
+        aBox.appendChild(c);
+      });
+      bankWords.forEach((w, i) => {
+        const c = document.createElement('button');
+        c.className = 'chip'; c.textContent = w.text;
+        c.onclick = () => {
+          playClickSound();
+          speakEnglish(w.text.replace(/[.,!?]/g, ''));
+          bankWords.splice(i, 1);
+          ansWords.push(w);
+          renderOrder();
+        };
+        bBox.appendChild(c);
+      });
+    }
+    function checkSentence() {
+      const fb = document.getElementById('order-fb');
+      const targetEn = sentencesData[currentSentenceIdx].en;
+      if (ansWords.map(w => w.text).join(' ') === targetEn) {
+        playWinFanfare();
+        speakEnglish(targetEn);
+        fb.className = 'feedback ok';
+        fb.textContent = '✅ Chính xác! Bạn đã sắp xếp đúng câu.';
+        if (currentSentenceIdx < sentencesData.length - 1) document.getElementById('next-sent-btn').classList.remove('hidden');
+      } else {
+        playWrongSound();
+        fb.className = 'feedback err';
+        fb.textContent = '❌ Chưa đúng trật tự, bạn thử điều chỉnh lại nhé!';
+      }
+    }
+    function nextSentence() { if (currentSentenceIdx < sentencesData.length - 1) loadSentence(currentSentenceIdx + 1); }
+
+    function choosePlan(plan) {
+      playClickSound();
+      document.getElementById('plan-plus-card').classList.toggle('active-plus', plan === 'plus');
+      document.getElementById('plan-pro-card').classList.toggle('active-pro', plan === 'pro');
+      const amt = plan === 'plus' ? 49000 : 129000;
+      const info = plan === 'plus' ? 'SMARTENGLISH PLUS' : 'SMARTENGLISH PRO';
+      document.getElementById('qr-plan-text').textContent = plan === 'plus' ? 'Gói Plus (49.000đ)' : 'Gói Pro (129.000đ)';
+      document.getElementById('qr-image').src =
+        `https://img.vietqr.io/image/970422-0563710119-compact2.png?amount=${amt}&addInfo=${encodeURIComponent(info)}&accountName=HOANG%20THI%20HAI%20YEN`;
+    }
+
+    function unlockDemo() {
+      playWinFanfare();
+      document.getElementById('account-tier-badge').textContent = 'Gói: SmartEnglish Pro (Demo)';
+      ['plus-locked-msg', 'pro1-locked-msg', 'pro2-locked-msg'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['plus-feature-body', 'pro1-feature-body', 'pro2-feature-body'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+      renderHardWords();
+    }
+
+    let survTimer = null, survTime = 60, survScore = 0;
+    function startSurvival() {
+      clearInterval(survTimer);
+      survTime = 60; survScore = 0;
+      nextSurvivalQ();
+      survTimer = setInterval(() => {
+        survTime--;
+        document.getElementById('survival-timer').textContent = `⏱️ Thời gian: ${survTime}s`;
+        if (survTime <= 0) {
+          clearInterval(survTimer);
+          playWinFanfare();
+          document.getElementById('survival-q').textContent = `🏁 Hết giờ! Tổng điểm của bạn: ${survScore}`;
+          document.getElementById('survival-opts').innerHTML = '';
+        }
+      }, 1000);
+    }
+    function nextSurvivalQ() {
+      const target = vocabList[Math.floor(Math.random() * vocabList.length)];
+      speakEnglish(target.en);
+      document.getElementById('survival-q').innerHTML = `Chọn nghĩa đúng của: "${target.en}" <button class="speak-btn" style="margin-left:8px;" onclick="speakEnglish('${target.en}')">🔊 Nghe lại</button>`;
+      const opts = shuffle(vocabList).slice(0, 4);
+      if (!opts.some(o => o.id === target.id)) opts[0] = target;
+      const wrap = document.getElementById('survival-opts');
+      wrap.innerHTML = '';
+      shuffle(opts).forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn'; b.textContent = o.vi;
+        b.onclick = () => {
+          if (o.id === target.id) {
+            playCorrectSound();
+            survScore += 10;
+            document.getElementById('survival-score').textContent = `🏆 Điểm: ${survScore}`;
+          } else {
+            playWrongSound();
+          }
+          nextSurvivalQ();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function addCustomWord() {
+      const en = document.getElementById('custom-en').value.trim();
+      const vi = document.getElementById('custom-vi').value.trim();
+      if (!en || !vi) return;
+      playCorrectSound();
+      hardWords.push({ en, vi });
+      document.getElementById('custom-en').value = '';
+      document.getElementById('custom-vi').value = '';
+      renderHardWords();
+    }
+    function renderHardWords() {
+      const wrap = document.getElementById('hard-words-list');
+      wrap.innerHTML = hardWords.map(w => `
+        <button class="pill" style="background:#fef3c7; color:#92400e; border:none; cursor:pointer;" onclick="speakEnglish('${w.en.replace(/'/g, "\\'")}')">
+          🔊 ${w.en}: ${w.vi}
+        </button>
+      `).join('');
+    }
+
+    function gradeWriting() {
+      const txt = document.getElementById('writing-input').value.trim();
+      const fb = document.getElementById('writing-fb');
+      if (!txt) {
+        playWrongSound();
+        fb.className = 'feedback err'; fb.textContent = 'Vui lòng nhập câu tiếng Anh của bạn trước khi chấm điểm.'; return;
+      }
+      speakEnglish(txt);
+      const hasKeyword = txt.toLowerCase().includes('negotiate');
+      const hasPunct = /[.!?]$/.test(txt);
+      const wordCount = txt.split(/\s+/).length;
+      if (hasKeyword && wordCount >= 5) {
+        playWinFanfare();
+        fb.className = 'feedback ok';
+        fb.textContent = `🌟 Đạt 9.5/10 điểm! Câu dùng đúng từ khóa "negotiate", độ dài tự nhiên (${wordCount} từ)${hasPunct ? '' : ' (nhớ thêm dấu chấm cuối câu nhé)'}.`;
+      } else {
+        playWrongSound();
+        fb.className = 'feedback err';
+        fb.textContent = '⚠️ Câu cần chứa từ khóa "negotiate" và có tối thiểu 5 từ hoàn chỉnh để đạt điểm tối đa.';
+      }
+    }
+
+    initLearn();
+    startBombGame(false);
+    nextFishRound(false);
+    nextLightning(false);
+    initMatchGame();
+    loadSentence(0);
+    updateAudioStatusLine();
+  </script>
+</body>
+</html>
